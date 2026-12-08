@@ -9,10 +9,7 @@ add_subdirectory(pipeline_util)
 add_subdirectory(schedulers)
 add_subdirectory(processes)
 add_subdirectory(adapters)
-
-if(NOT WIN32)
-  add_subdirectory(util)
-endif()
+add_subdirectory(util)
 
 if(KWIVER_ENABLE_PYTHON_TESTS AND NOT SKBUILD)
   add_subdirectory(tests)

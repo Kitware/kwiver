@@ -1,6 +1,5 @@
 project(sprokit_python_sprokit_pipeline_util)
 
-if( NOT WIN32 )
 
 kwiver_add_python_library(bake
   sprokit/pipeline_util
@@ -44,4 +43,3 @@ target_link_libraries(python-sprokit.pipeline_util-load
 kwiver_add_python_module(${CMAKE_CURRENT_SOURCE_DIR}/__init__.py
                          sprokit/pipeline_util
                          __init__)
-endif()
