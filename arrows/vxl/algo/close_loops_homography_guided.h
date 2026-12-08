@@ -16,6 +16,10 @@
 #include <vital/types/image_container.h>
 
 #include <vital/algo/close_loops.h>
+#include <vital/algo/compute_ref_homography.h>
+#include <vital/algo/match_features.h>
+
+#include <vital/algo/algorithm.txx>
 
 namespace kwiver {
 
@@ -54,7 +58,13 @@ public:
     PARAM_DEFAULT(
       homography_filename, std::string,
       "Optional output location for a homography text file.",
-      "" )
+      "" ),
+    PARAM(
+      ref_computer, vital::algo::compute_ref_homography_sptr,
+      "Reference frame homography computer" ),
+    PARAM(
+      feature_matcher, vital::algo::match_features_sptr,
+      "The feature matching algorithm to use" )
   );
 
   /// Destructor

@@ -68,10 +68,13 @@ bool
 close_loops_multi_method
 ::check_configuration( vital::config_block_sptr config ) const
 {
-  for( size_t i = 0; i < c_method.size(); i++ )
+  // Check the methods the config lists, not this instance's: the check runs
+  // on a freshly made algorithm. The method vector's config helper numbers
+  // them from 1 and stops at the first missing one.
+  for( size_t n = 1; config->has_value( source_name( n ) + ":type" ); ++n )
   {
     if( !check_nested_algo_configuration< vital::algo::close_loops >(
-      source_name( i ),
+      source_name( n ),
       config ) )
     {
       return false;

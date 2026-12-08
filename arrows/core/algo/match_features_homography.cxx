@@ -80,16 +80,16 @@ match_features_homography
 {
   bool config_valid = true;
   // this algorithm is optional
-  if( config->has_value( "filter_features" ) &&
-      config->get_value< std::string >( "filter_features" ) != "" &&
+  if( config->has_value( "filter_features:type" ) &&
+      config->get_value< std::string >( "filter_features:type" ) != "" &&
       !check_nested_algo_configuration< vital::algo::filter_features >(
         "filter_features", config ) )
   {
     config_valid = false;
   }
   // this algorithm is optional
-  if( config->has_value( "feature_matcher2" ) &&
-      config->get_value< std::string >( "feature_matcher2" ) != "" &&
+  if( config->has_value( "feature_matcher2:type" ) &&
+      config->get_value< std::string >( "feature_matcher2:type" ) != "" &&
       !check_nested_algo_configuration< vital::algo::match_features >(
         "feature_matcher2", config ) )
   {

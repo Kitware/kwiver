@@ -101,8 +101,8 @@ track_features_core
 {
   bool config_valid = true;
   // this algorithm is optional
-  if( config->has_value( "loop_loop_closer" ) &&
-      config->get_value< std::string >( "loop_closer" ) != "" &&
+  if( config->has_value( "loop_closer:type" ) &&
+      config->get_value< std::string >( "loop_closer:type" ) != "" &&
       !check_nested_algo_configuration< algo::close_loops >(
         "loop_closer",
         config ) )
@@ -124,8 +124,8 @@ track_features_core
   }
 
   // this algorithm is optional
-  if( config->has_value( "feature_io" ) &&
-      config->get_value< std::string >( "feature_io" ) != "" &&
+  if( config->has_value( "feature_io:type" ) &&
+      config->get_value< std::string >( "feature_io:type" ) != "" &&
       !check_nested_algo_configuration< algo::feature_descriptor_io >(
         "feature_io", config ) )
   {

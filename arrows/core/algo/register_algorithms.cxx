@@ -303,7 +303,7 @@ register_factories( kwiver::vital::plugin_loader& vpl )
   fact->add_attribute( kvpf::PLUGIN_MODULE_NAME, "arrows_core" );
 
   fact = vpl.add_factory< vital::algo::close_loops,
-    close_loops_appearance_indexed >( "multi_method" );
+    close_loops_multi_method >( "multi_method" );
   fact->add_attribute( kvpf::PLUGIN_MODULE_NAME, "arrows_core" );
 
   fact = vpl.add_factory< vital::algo::detected_object_filter,
